@@ -1,0 +1,28 @@
+model = "gemini-helium"
+
+# minimal, low, medium, high or xhigh (if the model supports it); minimal may return no postings at all
+thinking_level = "high"
+
+timezone = "America/New_York"
+
+prompt = """
+Search for new-grad / entry-level SWE roles at startups.
+Scour boards like Greenhouse, Lever, Ashby, LinkedIn, etc. extremely thoroughly.
+"""
+
+[filter]
+# Only include postings confirmed as posted within this window
+window_hours = 24
+
+# If true, include every open posting found, whatever its score, with older & undated ones in a second section
+verbose_mode = false
+
+# Lowest resume match (0-100) to include a posting in an email
+min_score = 50
+
+# Most postings per email; fewer are sent if fewer reach min_score
+max_results = 10
+
+[email]
+smtp_host = "smtp.gmail.com"
+smtp_port = 465

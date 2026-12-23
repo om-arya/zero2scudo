@@ -1,0 +1,96 @@
+{% set sans = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;" %}
+{% set serif = "font-family:Georgia,'Times New Roman',serif;" %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>zero2scudo</title>
+</head>
+<body style="margin:0;padding:0;background:#F6F2EA;">
+<div style="display:none;max-height:0;overflow:hidden;">
+{% if jobs %}{{ jobs[0].role }} at {{ jobs[0].company }} leads today's dispatch.{% else %}No new roles scored {{ rules.min_score }} or higher.{% endif %}
+</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F6F2EA" style="table-layout:fixed;">
+<tr><td align="center" style="padding:36px 12px 44px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;table-layout:fixed;">
+
+<tr><td style="padding:0 8px 24px;">
+  <h1 style="margin:0;{{ serif }}font-size:32px;line-height:38px;font-weight:normal;letter-spacing:-0.5px;color:#1F1B16;">zero2scudo</h1>
+  <p style="margin:6px 0 0;{{ sans }}font-size:14px;line-height:20px;color:#6B6256;">{{ date }}{% if rules.verbose_mode %} &middot; {{ jobs | length }} new, {{ others | length }} older or undated{% elif jobs %} &middot; {{ jobs | length }} role{{ "s" if jobs | length != 1 }} scored {{ rules.min_score }} or higher{% endif %}</p>
+</td></tr>
+
+{% for title, listed in sections %}
+{% if title %}
+<tr><td style="padding:{{ "0" if loop.first else "32px" }} 8px 12px;">
+  <h2 style="margin:0;{{ serif }}font-size:21px;line-height:27px;font-weight:normal;color:#1F1B16;">{{ title }}</h2>
+</td></tr>
+{% endif %}
+<tr><td bgcolor="#FFFDF9" style="background:#FFFDF9;border:1px solid #E6DFD2;border-radius:14px;">
+{% if listed %}
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+  {% set th = sans ~ "font-size:12px;line-height:16px;font-weight:600;color:#7A7063;border-bottom:1px solid #E6DFD2;" %}
+  <th scope="col" align="center" width="56" style="padding:12px 0 12px 16px;{{ th }}">Score</th>
+  <th scope="col" align="left" style="padding:12px 14px;{{ th }}">Role</th>
+  <th scope="col" align="right" width="76" style="padding:12px 16px 12px 0;{{ th }}">Link</th>
+</tr>
+{% for job in listed %}
+{% set coin = tier(job.score) %}
+{% set rule = "" if loop.last else "border-bottom:1px solid #EFE9DD;" %}
+<tr>
+  <td align="center" valign="top" width="56" style="padding:18px 0 18px 16px;{{ rule }}">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td align="center" valign="middle" width="52" height="52" bgcolor="{{ coin.base }}" style="width:52px;height:52px;border-radius:50%;border:2px solid {{ coin.rim }};background-color:{{ coin.base }};background-image:linear-gradient(145deg,{{ coin.sheen }} 0%,{{ coin.base }} 52%,{{ coin.sheen }} 100%);{{ sans }}color:{{ coin.ink }};">
+        <span style="display:block;font-size:19px;line-height:20px;font-weight:700;">{{ job.score }}</span>
+        <span style="display:block;font-size:10px;line-height:11px;">/100</span>
+      </td>
+    </tr></table>
+  </td>
+  <td align="left" valign="top" style="padding:18px 14px;{{ rule }}{{ sans }}font-size:14px;line-height:20px;color:#4D463C;">
+    <div style="{{ serif }}font-size:18px;line-height:23px;color:#1F1B16;">{{ job.role }}</div>
+    <div style="padding-bottom:8px;font-weight:600;color:#1F1B16;">{{ job.company }}</div>
+    {% if job.matching_skills %}
+    <div><span style="color:#7A7063;">Matches</span> {{ job.matching_skills | join(", ") }}</div>
+    {% endif %}
+    <div><span style="color:#7A7063;">Start fit</span> {{ job.start_fit }}</div>
+    <div style="padding-top:6px;font-size:12px;line-height:18px;color:#7A7063;">
+      {{- "Posted " ~ (job.posted_at | day(now)) if job.posted_at else "Date unverified" }}{% if not job.verified %} &middot; Posting unverified{% endif -%}
+    </div>
+  </td>
+  <td align="right" valign="top" width="76" style="padding:24px 16px 18px 0;{{ rule }}">
+    <a href="{{ job.url }}" target="_blank" rel="noopener" aria-label="Apply: {{ job.role }} at {{ job.company }}" style="display:inline-block;padding:10px 15px;border-radius:8px;background:#1F1B16;{{ sans }}font-size:14px;line-height:18px;font-weight:600;color:#FFFDF9;text-decoration:none;">Apply</a>
+  </td>
+</tr>
+{% endfor %}
+</table>
+{% elif title %}
+<div style="padding:22px 24px;{{ sans }}font-size:14px;line-height:21px;color:#6B6256;">None found today.</div>
+{% else %}
+<div style="padding:44px 28px;text-align:center;">
+  <div style="{{ serif }}font-size:22px;line-height:28px;color:#1F1B16;">Nothing cleared the bar today</div>
+  <div style="padding-top:8px;{{ sans }}font-size:14px;line-height:21px;color:#6B6256;">No new roles scored {{ rules.min_score }} or higher. The shield held.</div>
+</div>
+{% endif %}
+</td></tr>
+{% endfor %}
+
+{% if suggestions %}
+<tr><td style="padding:24px 8px 0;">
+{% for suggestion in suggestions %}
+<div style="padding-bottom:8px;overflow-x:auto;">{{ suggestion | safe }}</div>
+{% endfor %}
+</td></tr>
+{% endif %}
+
+<tr><td style="padding:20px 8px 0;{{ sans }}font-size:12px;line-height:18px;color:#6B6256;">
+  Found and scored by Gemini with Google Search. Confirm details before applying.
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

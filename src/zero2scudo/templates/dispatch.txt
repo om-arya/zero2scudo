@@ -1,0 +1,24 @@
+zero2scudo | {{ date }}
+
+{% for title, listed in sections %}
+{% if title %}
+== {{ title }} ==
+
+{% endif %}
+{% for job in listed %}
+[{{ job.score }}/100] {{ job.role }} at {{ job.company }}
+  Matches: {{ job.matching_skills | join(", ") or "none listed" }}
+  Start fit: {{ job.start_fit }}
+  {{ "Posted " ~ (job.posted_at | day(now)) if job.posted_at else "Date unverified" }}{{ "" if job.verified else " | Posting unverified" }}
+  Apply: {{ job.url }}
+
+{% else %}
+{% if title %}
+None found today.
+{% else %}
+No new roles scored {{ rules.min_score }} or higher today. The shield held.
+{% endif %}
+
+{% endfor %}
+{% endfor %}
+Found and scored by Gemini with Google Search. Confirm details before applying.

@@ -1,0 +1,25 @@
+[project]
+name = "zero2scudo"
+version = "0.1.0"
+description = "A shield against job search noise: scheduled, resume-scored job dispatches by email."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=3.12",
+    "jinja2>=3.1",
+    "pydantic>=2.10",
+    "python-dotenv>=1.0",
+    "tzdata>=2025.1; sys_platform == 'win32'",
+]
+
+[project.scripts]
+zero2scudo = "zero2scudo.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,9 @@
+.env
+resume.md
+preview*.html
+.venv/
+__pycache__/
+.pytest_cache/
+dist/
+.ruff_cache/
+.DS_Store
