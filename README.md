@@ -1,4 +1,4 @@
-# zero2scudo
+# zero2scudo ☕️
 
 
 <p align = "center"> 
