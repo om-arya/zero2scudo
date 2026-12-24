@@ -14,6 +14,8 @@ A shield against job search noise. Tell zero2scudo what you're looking for in a 
 | 70+ | Bronze |
 | Below 70 | Neutral |
 
+[Usage](#usage) covers what you need for a manual dispatch. [Schedule it](#schedule-it) sets up the automated daily workflow.
+
 ## Usage
 
 You need [uv](https://docs.astral.sh/uv/), a [Gemini API key](https://aistudio.google.com/api-keys) with billing enabled, and a [Gmail app password](https://myaccount.google.com/apppasswords) (requires 2-step verification).
@@ -51,7 +53,7 @@ You need [uv](https://docs.astral.sh/uv/), a [Gemini API key](https://aistudio.g
 1. In your fork/import, go to **Settings > Secrets and variables > Actions** and add `GEMINI_API_KEY`, `EMAIL_TO`, `SMTP_USER`, `SMTP_PASSWORD`, and `RESUME` (the contents of `resume.md`).
 2. Push your `config.toml`, enable workflows in the **Actions** tab, and run **dispatch** once to test.
 
-You've set up your dispatch. 🎉 It runs daily at 8:47 AM New York time, to arrive around 9. Change `cron` (time) and `timezone` in [`dispatch.yml`](.github/workflows/dispatch.yml).
+You've set up your automated dispatch. 🎉 It runs daily at 8:47 AM New York time, to arrive around 9. Change `cron` (time) and `timezone` in [`dispatch.yml`](.github/workflows/dispatch.yml).
 
 ## Prompting tips
 
