@@ -5,7 +5,7 @@
   <img src="screenshots/zero2scudo_example_email.png" alt="Screenshot of an example zero2scudo email" width="600">
 </p>
 
-A shield against job search noise. Every morning, zero2scudo searches for new roles with Gemini + Google Search, checks each posting, scores it against your resume, and emails you only the ones worth your time.
+A shield against job search noise. Tell zero2scudo what you're looking for in a custom prompt. Every morning, it finds recent postings using Gemini + Google Search, scores it against your resume, and emails you only the ones worth your time.
 
 | Score | Coin |
 | --- | --- |
@@ -42,8 +42,8 @@ You need [uv](https://docs.astral.sh/uv/), a [Gemini API key](https://aistudio.g
 | --- | --- | --- |
 | **Actions cost** | Free | Uses your plan's [included usage](https://docs.github.com/en/billing/concepts/product-billing/github-actions) |
 | **`config.toml` and run logs** | Visible to anyone (logs show counts, never results) | Visible only to people with repo access |
-| **Schedule** | Paused after 60 days without repo activity | No inactivity pause |
 | **Secrets** | Hidden | Hidden |
+| **Schedule** | Paused after 60 days without repo activity | No inactivity pause |
 | **Setup** | Fork this repo | [Import](https://github.com/new/import) this repo, since its forks are always public |
 
 ## Schedule it
